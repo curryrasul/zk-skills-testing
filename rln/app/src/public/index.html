@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RLN Anonymous Posting Eval</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="layout">
+      <section class="topbar">
+        <div>
+          <h1>RLN Anonymous Posting</h1>
+          <p class="muted">Audited-route app boundary with real Groth16 RLN verification</p>
+        </div>
+        <div class="epoch">
+          <span>Current epoch</span>
+          <strong id="epoch">...</strong>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Profiles</h2>
+            <button id="reset" class="icon-button" title="Reset local state">Reset</button>
+          </div>
+          <div id="profiles" class="profiles"></div>
+        </div>
+
+        <div class="panel composer">
+          <div class="panel-title">
+            <h2>Post</h2>
+            <span id="active-profile" class="badge"></span>
+          </div>
+          <textarea id="message" rows="5" placeholder="Write an anonymous message"></textarea>
+          <div class="actions">
+            <button id="send">Send message</button>
+            <button id="send-duplicate" class="secondary">Repeat same profile</button>
+          </div>
+          <div id="result" class="result">Ready</div>
+        </div>
+      </section>
+
+      <section class="grid bottom">
+        <div class="panel">
+          <h2>Accepted messages</h2>
+          <div id="messages" class="list"></div>
+        </div>
+        <div class="panel">
+          <h2>Duplicate evidence</h2>
+          <div id="evidence" class="list"></div>
+        </div>
+      </section>
+
+      <section class="panel debug">
+        <div class="panel-title">
+          <h2>Verifier boundary</h2>
+          <button id="real-proof" class="secondary">Run real proof</button>
+        </div>
+        <pre id="debug"></pre>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

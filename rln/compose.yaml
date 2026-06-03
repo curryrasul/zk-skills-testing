@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    working_dir: /workspace/app
+    command: npm run dev
+    environment:
+      NODE_ENV: development
+      PORT: "4173"
+      EPOCH_SECONDS: "300"
+    ports:
+      - "4173:4173"
+    volumes:
+      - .:/workspace
+      - /workspace/app/node_modules
+  circuits:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.circuits
+    working_dir: /workspace
+    command: bash scripts/build-real-rln-artifacts.sh
+    volumes:
+      - .:/workspace

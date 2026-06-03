@@ -1,0 +1,15 @@
+FROM node:22-alpine
+
+RUN apk add --no-cache bash build-base cargo git perl-utils python3
+
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+RUN git clone https://github.com/iden3/circom.git /tmp/circom \
+    && cd /tmp/circom \
+    && git checkout v2.1.5 \
+    && cargo install --path circom \
+    && rm -rf /tmp/circom
+
+WORKDIR /workspace
+
+CMD ["bash"]

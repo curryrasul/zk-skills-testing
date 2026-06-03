@@ -1,0 +1,24 @@
+# macOS/editor noise
+.DS_Store
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+tmp/
+.tmp/
+.cache/
+
+# Node dependencies
+node_modules/
+
+# Generated RLN circuit/proof artifacts
+rln/artifacts/
+rln/vendor/circom-rln/build/
+rln/vendor/circom-rln/zkeyFiles/
+rln/vendor/circom-rln/circom/
+
+# Docker/local env
+.env
+.env.*
+!.env.example

@@ -1,0 +1,10 @@
+{
+  "name": "rln-skill-eval-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "test": "node ../scripts/test-real-rln-flow.mjs && node ../scripts/prove-real-rln.mjs"
+  }
+}
