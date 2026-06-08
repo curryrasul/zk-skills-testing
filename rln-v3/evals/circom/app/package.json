@@ -1,0 +1,21 @@
+{
+  "name": "rln-v3-eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node scripts/test.mjs",
+    "scenario": "node scripts/run-scenario.mjs"
+  },
+  "dependencies": {
+    "@semaphore-protocol/core": "4.14.2",
+    "@semaphore-protocol/utils": "4.14.2",
+    "@zk-kit/artifacts": "2.0.1",
+    "@zk-kit/utils": "1.4.1",
+    "ethers": "6.16.0",
+    "poseidon-lite": "0.3.0",
+    "snarkjs": "0.7.6"
+  },
+  "devDependencies": {}
+}

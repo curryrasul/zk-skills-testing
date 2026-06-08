@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RLN V3 Eval</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="RLN V3 controls">
+        <div>
+          <h1>RLN V3 Eval</h1>
+          <p id="verifier">Loading verifier</p>
+        </div>
+        <div class="actions">
+          <button id="reset" type="button">Reset</button>
+          <button id="scenario" type="button">Run Scenario</button>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Submission controls">
+        <label>
+          Profile
+          <select id="profile">
+            <option value="ada">Ada</option>
+            <option value="grace">Grace</option>
+            <option value="linus">Linus</option>
+            <option value="mallory">Mallory</option>
+          </select>
+        </label>
+        <label>
+          Epoch
+          <input id="epoch" value="epoch-1">
+        </label>
+        <label class="wide">
+          Message
+          <input id="message" value="manual browser message">
+        </label>
+        <button id="submit" type="button">Submit Proof</button>
+      </section>
+
+      <section class="status" aria-label="Current state">
+        <div>
+          <span>Accepted</span>
+          <strong id="accepted">0</strong>
+        </div>
+        <div>
+          <span>Duplicates</span>
+          <strong id="duplicates">0</strong>
+        </div>
+        <div>
+          <span>Rejected</span>
+          <strong id="rejected">0</strong>
+        </div>
+      </section>
+
+      <section class="panels" aria-label="RLN details">
+        <article>
+          <h2>Result</h2>
+          <pre id="result">No result yet.</pre>
+        </article>
+        <article>
+          <h2>State</h2>
+          <pre id="state">Loading.</pre>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+

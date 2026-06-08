@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "title": "RLN V3 Noir Eval",
+  "verifier": "real-rln-v3-noir-nargo-bb | roots 2",
+  "counts": {
+    "accepted": "3",
+    "duplicates": "1",
+    "rejected": "3"
+  },
+  "checks": [
+    {
+      "name": "ada first proof accepted",
+      "ok": true
+    },
+    {
+      "name": "ada duplicate proof verified then duplicate rejected",
+      "ok": true
+    },
+    {
+      "name": "grace registered profile accepted",
+      "ok": true
+    },
+    {
+      "name": "ada next epoch accepted with fresh nullifier",
+      "ok": true
+    },
+    {
+      "name": "mallory unknown root rejected after proof verification",
+      "ok": true
+    },
+    {
+      "name": "message_id outside user_message_limit rejected by circuit",
+      "ok": true
+    },
+    {
+      "name": "tampered proof rejected by bb verify",
+      "ok": true
+    }
+  ],
+  "screenshotPath": "/Users/agentrasul/projects/zk-skills-testing/rln-v3/evals/noir/reports/artifacts/browser-qa-noir.png"
+}

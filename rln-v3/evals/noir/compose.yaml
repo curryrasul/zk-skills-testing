@@ -1,0 +1,28 @@
+services:
+  noir:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        NARGO_VERSION: "1.0.0-beta.3"
+        BB_VERSION: "0.82.2"
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        NARGO_VERSION: "1.0.0-beta.3"
+        BB_VERSION: "0.82.2"
+    working_dir: /workspace/app
+    command: ["npm", "start"]
+    ports:
+      - "4185:4185"
+    environment:
+      PORT: "4185"
+      NOIR_WORKSPACE: "/workspace/workspace/rln"
+      NOIR_REPORTS: "/workspace/reports/artifacts"
+    volumes:
+      - .:/workspace

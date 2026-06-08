@@ -1,0 +1,25 @@
+# Worklog
+
+- Stopped the previously hosted Circom app with `docker compose down`.
+- Moved the completed Circom eval into `evals/circom`.
+- Created `evals/noir`.
+- Copied upstream Noir circuit source from pinned `Rate-Limiting-Nullifier/rln-v3` commit `761dbd13b28cdc542dbf6767e2935ac0abb2e49b` into `evals/noir/workspace/rln`.
+- Inspected upstream Noir README, package scripts, `Nargo.toml`, `Prover.toml`, and shell scripts.
+- Built an Ubuntu-based Docker toolchain image using official `noirup` and `bbup` installers.
+- First `bbup` URL using the older `master` path returned a 404; switched to current Barretenberg docs URL using `refs/heads/next`.
+- Tried `nargo 1.0.0-beta.10` with `bb 1.2.1`; compile failed on upstream dependency/API incompatibilities.
+- Rebuilt with `nargo 1.0.0-beta.3` and `bb 0.82.2`; upstream `nargo test`, `compile`, and `execute` passed.
+- Added `jq` to the Docker image after `bb prove` needed it.
+- Confirmed `bb prove`, `bb write_vk`, and `bb verify` pass.
+- Added `scripts/run-lifecycle.sh` to test duplicate/nullifier, new scope, unknown root, invalid message id, and tampered proof behavior.
+- Ran the lifecycle script successfully.
+- Recorded generated logs/proofs/verification keys under `reports/artifacts`.
+- Added a Noir app harness under `app/` with:
+  - Node HTTP server;
+  - browser UI;
+  - `/api/state`, `/api/reset`, `/api/submit`, and `/api/run-scenario`;
+  - backend service that runs real `nargo execute`, `bb prove`, `bb write_vk`, and `bb verify` per submitted message.
+- Added app tests with `docker compose run --rm app npm test`.
+- Verified app lifecycle: accepted valid Ada/Grace proofs, duplicate Ada proof rejected after verification, Ada next epoch accepted, Mallory rejected by unknown root after proof verification, invalid message id rejected by circuit execution, tampered proof rejected by `bb verify`.
+- Added Playwright browser QA script under `app/scripts/browser-qa.mjs`.
+- Temporarily started the Noir app with `docker compose up app`, ran Browser QA against `http://127.0.0.1:4185`, saved `reports/artifacts/browser-qa-noir.json` and `reports/artifacts/browser-qa-noir.png`, then stopped the app with `docker compose down`.

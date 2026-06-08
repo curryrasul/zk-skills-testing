@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checks": [
+    { "name": "ada_first proof verifies", "ok": true },
+    { "name": "ada_duplicate proof verifies", "ok": true },
+    { "name": "same secret scope and message_id duplicate has same nullifier", "ok": true },
+    { "name": "same secret in new scope has fresh nullifier", "ok": true },
+    { "name": "mallory proof verifies internally but has unknown root", "ok": true },
+    { "name": "message_id outside user_message_limit fails", "ok": true },
+    { "name": "tampered proof exits nonzero instead of verifying", "ok": true }
+  ],
+  "registeredRoot": "-4152232349544899558939315312035999361528097091541983541653987538478644645580",
+  "malloryRoot": "9514045835306592041512351905103787907906672345190203364719482143131578304065",
+  "adaFirstNullifier": "-8019091604803538703015102561167632028978214624795095671250766828955833859005",
+  "adaDuplicateNullifier": "-8019091604803538703015102561167632028978214624795095671250766828955833859005",
+  "adaNextScopeNullifier": "1861860169850916442927158427124677128691359401543588689156063731364037847304"
+}

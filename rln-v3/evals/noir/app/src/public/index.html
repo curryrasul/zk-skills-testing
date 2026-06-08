@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RLN V3 Noir Eval</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar">
+        <div>
+          <h1>RLN V3 Noir Eval</h1>
+          <p id="verifier">Loading verifier...</p>
+        </div>
+        <button id="reset" type="button">Reset</button>
+      </section>
+
+      <section class="grid">
+        <label>
+          Profile
+          <select id="profile">
+            <option value="ada">Ada</option>
+            <option value="grace">Grace</option>
+            <option value="mallory">Mallory</option>
+          </select>
+        </label>
+        <label>
+          Epoch
+          <select id="epoch">
+            <option value="epoch-1">epoch-1</option>
+            <option value="epoch-2">epoch-2</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <input id="message" value="hello noir rln">
+        </label>
+        <button id="submit" type="button">Prove & Submit</button>
+        <button id="scenario" type="button">Run Scenario</button>
+      </section>
+
+      <section class="stats">
+        <div><span id="accepted">0</span><small>Accepted</small></div>
+        <div><span id="duplicates">0</span><small>Duplicates</small></div>
+        <div><span id="rejected">0</span><small>Rejected</small></div>
+      </section>
+
+      <section class="panes">
+        <pre id="result">No result yet.</pre>
+        <pre id="state">Loading state...</pre>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
