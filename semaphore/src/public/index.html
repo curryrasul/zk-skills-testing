@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semaphore Voting Eval</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <div>
+          <p class="eyebrow">Semaphore V4 local-chain eval</p>
+          <h1>Anonymous Ballot</h1>
+        </div>
+        <div class="status" id="status">Booting local contracts...</div>
+      </section>
+
+      <section class="grid">
+        <form id="vote-form" class="panel stack">
+          <label>
+            Profile
+            <select id="profile">
+              <option>Ada</option>
+              <option>Grace</option>
+              <option>Linus</option>
+              <option>Mina</option>
+              <option>Mallory</option>
+            </select>
+          </label>
+
+          <label>
+            Choice
+            <select id="choice">
+              <option value="1">YES</option>
+              <option value="2">NO</option>
+            </select>
+          </label>
+
+          <label>
+            Mode
+            <select id="mode">
+              <option value="valid">Valid member proof</option>
+              <option value="non-member">Non-member proof</option>
+              <option value="tamper-message">Tampered message</option>
+              <option value="tamper-scope">Wrong scope</option>
+            </select>
+          </label>
+
+          <button type="submit">Generate Proof And Vote</button>
+        </form>
+
+        <section class="panel stack">
+          <h2>Contract Counts</h2>
+          <div class="counts">
+            <div><span id="yes-count">0</span><small>YES</small></div>
+            <div><span id="no-count">0</span><small>NO</small></div>
+            <div><span id="total-count">0</span><small>Total</small></div>
+          </div>
+          <pre id="chain-state"></pre>
+        </section>
+      </section>
+
+      <section class="panel stack">
+        <h2>Flow Log</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

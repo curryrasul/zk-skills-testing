@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "4184:4184"
+    environment:
+      PORT: "4184"
+    command: npm run dev
+
+  test:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: npm test

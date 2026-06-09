@@ -1,0 +1,24 @@
+{
+  "name": "semaphore",
+  "version": "1.0.0",
+  "description": "Semaphore V4 local-chain anonymous voting eval harness.",
+  "main": "src/server.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "dev": "hardhat compile && node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.1.2",
+    "@nomicfoundation/hardhat-toolbox": "5.0.0",
+    "@semaphore-protocol/contracts": "4.14.2",
+    "@semaphore-protocol/core": "4.14.2",
+    "ethers": "6.15.0",
+    "express": "5.1.0",
+    "hardhat": "2.26.3"
+  }
+}
